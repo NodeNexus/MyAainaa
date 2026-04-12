@@ -1,4 +1,4 @@
-# 🪡 वस्त्र — Desi Smart Clothing Recommender
+# 🪡 Vastra — Desi Smart Clothing Recommender
 
 A Python + Flask + HTML/CSS/JS web app that recommends Indian clothing
 based on your body type, size, budget, and occasion.
