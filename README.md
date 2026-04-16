@@ -1,81 +1,48 @@
-# 🪡 Vastra — Desi Smart Clothing Recommender
+# Vastra
 
-A Python + Flask + HTML/CSS/JS web app that recommends Indian clothing
-based on your body type, size, budget, and occasion.
+Outfit ideas from Indian shops for your occasion, your budget and the colours you like.
 
-## 📁 Project Structure
-```
-desi_clothing_recommender/
-├── app.py                  # Flask backend
-├── recommender.py          # OOP + Pandas logic
-├── requirements.txt
-├── data/
-│   ├── products.csv        # 40 Indian clothing items
-│   └── user_profile.json   # Your saved profile
-├── templates/
-│   └── index.html          # Main UI
-└── static/
-    ├── css/style.css
-    └── js/main.js
-```
+**[Try it in your browser](https://nodenexus.github.io/MyAainaa/)** · **[Open the live app](https://myaainaa.onrender.com)**
 
-## 🚀 How to Run
+[![Vastra, shown in its browser demo](https://nodenexus.github.io/MyAainaa/preview.png)](https://nodenexus.github.io/MyAainaa/)
 
-### 1. Install dependencies
+## What it does
+
+- Knows 113 real items from Myntra, Manyavar, Bewakoof and Amazon, for weddings, festivals, pooja, office, college and every day.
+- Tells you why an item is there: within your budget, comes in maroon, a saree.
+- Shows the four closest items when nothing fits the budget, instead of an empty page.
+- Sorts by match, price, rating or delivery time, and searches by name, shop or colour.
+- Keeps saved and bought items in your own browser. There is no account.
+
+## Run it
+
+1. Get the code:
+   ```bash
+   git clone https://github.com/NodeNexus/MyAainaa.git
+   cd MyAainaa
+   pip install -r requirements.txt
+   python app.py
+   ```
+2. Open <http://127.0.0.1:5000>.
+
+## How it works
+
+An item gets up to 50 points for the price, 30 for a colour you like and 20 for a garment you like. Above the budget, the points for the price shrink with every rupee. The shops write colours in many ways, so "wine" counts as maroon and "ivory" as white.
+
+## Tested
+
+25 tests for the scores, the search, wrong input and the page itself.
+
 ```bash
-pip install -r requirements.txt
+pytest
 ```
 
-### 2. Run the app
-```bash
-python app.py
-```
+## Good to know
 
-### 3. Open in browser
-```
-http://localhost:5000
-```
+- The catalogue is from April 2026. Prices and stock may have changed, so check the shop before you buy.
+- It suggests clothes by rules. It does not look at photos of you.
+- The live app sleeps when nobody uses it and takes about half a minute to wake up.
 
-## ✨ Features
-- Save your style profile (body type, size, skin tone, budget)
-- Select occasion (Wedding, Festive, Casual, Office, College, Pooja)
-- Get outfit recommendations filtered by your profile
-- Sort by: Lowest Price / Highest Quality / Fastest Delivery
-- Price & Quality comparison charts (Myntra vs Meesho vs Amazon)
-- Log purchases and track wardrobe history
-- Category breakdown doughnut chart
+## Licence
 
-## 📚 Python Concepts & Libraries Used
-
-Throughout the development of this project, numerous core and advanced Python concepts were utilized to build a robust backend architecture:
-
-### 1. Object-Oriented Programming (OOP)
-- **Classes & Objects**: Created dedicated models (`User`, `ClothingItem`) to structure data.
-- **Encapsulation**: Using class methods (`to_dict()`) to serialize objects for JSON responses.
-- **Static Methods**: Leveraging `@staticmethod` (e.g., `from_dict()`) for clean object instantiation from raw data.
-
-### 2. Web Frameworks & API Architecture (Flask)
-- **Routing & Endpoints**: Using decoraters (`@app.route`) to define RESTful API endpoints.
-- **Request Handling**: Parsing query parameters (`request.args.get()`) and JSON payloads (`request.json`).
-- **Response Formatting**: Using Flask's `jsonify` to serialize Python dictionaries into HTTP-ready JSON.
-
-### 3. Data Science & Analytics (Pandas)
-- **DataFrames**: Loading and persisting historical data via `pd.read_csv()` and `df.to_csv()`.
-- **Data Manipulation**: Filtering rows (`df = df[df['id'] != item_id]`) and mutating data types.
-- **Aggregations**: Using `value_counts()` properties to generate time-series and categorical data for the charts.
-- **Data Sanitization**: Handling missing `NaN` values derived from empty CSV cells via the `math.isnan` standard library function.
-
-### 4. File I/O & Serialization
-- **JSON Handling**: `json.load()` and `json.dump()` for volatile state management (User profiles and Wishlists).
-- **Persistent Storage**: Validating file existence using `os.path.exists()` before performing read/write operations.
-
-### 5. Advanced Web Scraping & Networking
-- **HTTP Requests**: Using `urllib.request.urlopen` with custom `User-Agent` headers to fetch raw HTML from third-party sites.
-- **SSL Contexts**: Generating unverified SSL contexts (`ssl.CERT_NONE`, `ssl.create_default_context()`) to bypass restrictive server certificates during scraping.
-- **Regular Expressions (`re`)**: Utilizing complex Regex patterns to parse `<meta og:image>` tags and raw JSON strings (`"price": 999`) across various e-commerce DOM structures.
-
-### 6. Control Flow & Functional Programming
-- **List Comprehensions**: Elegant data filtering algorithms (`[item for item in items if kw in item['name'].lower()]`).
-- **Generator Expressions**: Memory-efficient calculations (e.g., `sum(float(i.get('price', 0)) for i in items)`).
-- **Exception Handling**: Robust use of `try...except` blocks globally to trap `FileNotFoundError`, `JSONDecodeError`, and general `Exception`s, guaranteeing the API never crashes fatally.
-- **Randomization**: Applying `random.shuffle()` to arrays to generate dynamic algorithms for "Trending" tabs.
+[MIT](LICENSE)
