@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vastra by Vaishnav Balpande</title>
+<meta name="description" content="Outfit ideas from Indian shops for your occasion, your budget and the colours you like.">
+<link rel="canonical" href="https://nodenexus.github.io/MyAainaa/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vastra by Vaishnav Balpande">
+<meta property="og:description" content="Outfit ideas from Indian shops for your occasion, your budget and the colours you like.">
+<meta property="og:url" content="https://nodenexus.github.io/MyAainaa/">
+<meta property="og:image" content="https://nodenexus.github.io/MyAainaa/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..600&amp;family=Google+Sans+Code:wght@400&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top wrap">
+<a class="me" href="https://projectsbyvaish.onrender.com"><img src="favicon.svg" alt="" width="34" height="34"><span>Vaishnav Balpande</span></a>
+<nav aria-label="Main"><a class="pill" href="../NodeNexus/">All projects</a><a class="pill dark" href="https://github.com/NodeNexus/MyAainaa">GitHub</a></nav>
+</header>
+<main id="main">
+<div class="hero wrap"><h1>Vastra</h1><p class="lead">Outfit ideas from Indian shops for your occasion, your budget and the colours you like.</p><div class="actions"><a class="pill dark" href="https://myaainaa.onrender.com">Open the live app</a><a class="pill" href="https://github.com/NodeNexus/MyAainaa">See the code</a><a class="pill" href="#build">Run it yourself</a></div></div>
+<section class="wrap demo-app" id="demo" aria-label="Demo"><div class="frame-bar"><p>The real page and catalogue. The recommender runs in your browser here; a test makes sure it answers exactly like the Python version.</p><a class="pill" href="app/index.html">Open full screen</a></div><iframe class="app-frame" src="app/index.html" title="Vastra" loading="lazy"></iframe></section>
+<section class="part wrap">
+<div class="side"><h2>What it does</h2></div>
+<div><ul class="lines"><li>Knows 113 real items from Myntra, Manyavar, Bewakoof and Amazon, for weddings, festivals, pooja, office, college and every day.</li><li>Tells you why an item is there: within your budget, comes in maroon, a saree.</li><li>Shows the four closest items when nothing fits the budget, instead of an empty page.</li><li>Sorts by match, price, rating or delivery time, and searches by name, shop or colour.</li><li>Keeps saved and bought items in your own browser. There is no account.</li></ul></div>
+</section>
+<section class="part wrap" id="build">
+<div class="side"><h2>Run it</h2></div>
+<div><ol class="steps"><li><div><p>Get the code:</p>
+<pre tabindex="0"><code>git clone https://github.com/NodeNexus/MyAainaa.git
+cd MyAainaa
+pip install -r requirements.txt
+python app.py</code></pre>
+</div></li><li><div>Open <a href="http://127.0.0.1:5000">http://127.0.0.1:5000</a>.</div></li></ol></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>How it works</h2></div>
+<div><div class="text"><p>An item gets up to 50 points for the price, 30 for a colour you like and 20 for a garment you like. Above the budget, the points for the price shrink with every rupee. The shops write colours in many ways, so &quot;wine&quot; counts as maroon and &quot;ivory&quot; as white.</p></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Good to know</h2></div>
+<div><ul class="lines"><li>The catalogue is from April 2026. Prices and stock may have changed, so check the shop before you buy.</li><li>It suggests clothes by rules. It does not look at photos of you.</li><li>The live app sleeps when nobody uses it and takes about half a minute to wake up.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Tested</h2></div>
+<div><div class="text"><p>25 tests for the scores, the search, wrong input and the page itself.</p></div><pre tabindex="0"><code>pytest</code></pre></div>
+</section>
+</main>
+<footer class="end wrap">
+<a class="next" href="../TrackJack/"><span>Next project</span><b>TrackJack</b></a>
+<p class="base"><a href="https://projectsbyvaish.onrender.com">Portfolio</a><a href="../NodeNexus/">All projects</a><a href="https://github.com/NodeNexus">GitHub</a></p>
+</footer>
+<script>if (new URLSearchParams(location.search).has('shot')) document.documentElement.classList.add('shot');</script>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vastra: what should I wear?</title>
+  <meta name="description" content="Outfit ideas from Myntra, Manyavar, Bewakoof and Amazon, by occasion, budget and colour.">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Rozha+One&display=swap">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <a class="name" href="#find">Vastra</a>
+      <nav aria-label="Pages">
+        <a href="#find">Find an outfit</a>
+        <a href="#saved">Saved <span id="saved-count"></span></a>
+        <a href="#bought">Bought <span id="bought-count"></span></a>
+      </nav>
+    </div>
+
+    <form class="wrap ask" id="ask" data-page="find">
+      <p class="sentence">
+        I need something for
+        <select name="occasion" aria-label="Occasion">
+          <option value="wedding">a wedding</option>
+          <option value="festival">a festival</option>
+          <option value="pooja">a pooja</option>
+          <option value="office">the office</option>
+          <option value="college">college</option>
+          <option value="everyday">every day</option>
+        </select>
+        from the
+        <select name="wearer" aria-label="Section">
+          <option value="women">women’s</option>
+          <option value="men">men’s</option>
+        </select>
+        section, for up to
+        <span class="rupees">₹<input name="budget" type="number" min="1" max="1000000" step="1" value="5000" inputmode="numeric" aria-label="Budget in rupees"></span>
+      </p>
+      <fieldset>
+        <legend>Colours you like</legend>
+        <div class="swatches">
+          <label><input type="checkbox" name="colours" value="red"><span class="dot red"></span>red</label><label><input type="checkbox" name="colours" value="maroon"><span class="dot maroon"></span>maroon</label><label><input type="checkbox" name="colours" value="pink"><span class="dot pink"></span>pink</label><label><input type="checkbox" name="colours" value="orange"><span class="dot orange"></span>orange</label><label><input type="checkbox" name="colours" value="yellow"><span class="dot yellow"></span>yellow</label><label><input type="checkbox" name="colours" value="gold"><span class="dot gold"></span>gold</label><label><input type="checkbox" name="colours" value="green"><span class="dot green"></span>green</label><label><input type="checkbox" name="colours" value="blue"><span class="dot blue"></span>blue</label><label><input type="checkbox" name="colours" value="purple"><span class="dot purple"></span>purple</label><label><input type="checkbox" name="colours" value="white"><span class="dot white"></span>white</label><label><input type="checkbox" name="colours" value="beige"><span class="dot beige"></span>beige</label><label><input type="checkbox" name="colours" value="black"><span class="dot black"></span>black</label><label><input type="checkbox" name="colours" value="grey"><span class="dot grey"></span>grey</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Garments you like</legend>
+        <div class="swatches">
+          <label><input type="checkbox" name="garments" value="saree">saree</label><label><input type="checkbox" name="garments" value="lehenga">lehenga</label><label><input type="checkbox" name="garments" value="kurta">kurta</label><label><input type="checkbox" name="garments" value="suit">suit</label><label><input type="checkbox" name="garments" value="t-shirt">t-shirt</label><label><input type="checkbox" name="garments" value="trousers">trousers</label><label><input type="checkbox" name="garments" value="shirt">shirt</label><label><input type="checkbox" name="garments" value="top">top</label>
+        </div>
+      </fieldset>
+    </form>
+  </header>
+
+  <main class="wrap">
+    <section data-page="find" aria-labelledby="find-title">
+      <div class="bar">
+        <h2 id="find-title" aria-live="polite">…</h2>
+        <form id="search" role="search">
+          <input type="search" name="q" maxlength="80" placeholder="Search: maroon saree" aria-label="Search all 113 items">
+        </form>
+        <label class="sort">Sort by
+          <select id="sort">
+            <option value="match">best match</option>
+            <option value="price">lowest price</option>
+            <option value="rating">highest rating</option>
+            <option value="delivery">fastest delivery</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid" id="results"></div>
+    </section>
+
+    <section data-page="saved" aria-labelledby="saved-title" hidden>
+      <h2 id="saved-title">Saved</h2>
+      <div class="grid" id="saved"></div>
+    </section>
+
+    <section data-page="bought" aria-labelledby="bought-title" hidden>
+      <h2 id="bought-title">Bought</h2>
+      <p id="spent"></p>
+      <dl class="bars" id="by-shop"></dl>
+      <div class="grid" id="bought"></div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Prices, ratings and delivery times were written down in April 2026 and will have changed. Check the shop before you decide. Saved and bought items are kept in this browser only.</p>
+  </footer>
+  <p class="toast" id="toast" role="status"></p>
+  <script type="module">import { answer } from './recommend.js'; window.fetch = answer; const app = document.createElement('script'); app.src = 'app.js'; document.body.append(app);</script>
+</body>
+</html>
